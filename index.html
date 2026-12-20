@@ -4,26 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nithya Sri - Dynamics 365 CRM and Power Platform Developer Portfolio">
-    <title>Nithya Sri | Portfolio</title>
 
+    <meta name="description" content="Nithya Sri - Computer Science graduate aspiring to build solutions with Dynamics 365 CRM, Power Platform and web development.">
+    <meta name="theme-color" content="#080d18">
+
+    <title>Nithya Sri | Developer Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Font Awesome Brand Icons: LinkedIn and GitHub -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Main JavaScript -->
     <script src="script.js" defer></script>
 </head>
+
 <body>
 
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- HEADER -->
-    <header class="header" id="home">
+    <header class="header">
         <div class="container nav-container">
+
             <a href="#home" class="logo">NITHYA <span>SRI</span></a>
 
             <button class="menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation" aria-expanded="false">
-                ☰
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navbar">
+                <i data-lucide="menu"></i>
             </button>
 
-            <nav class="navbar" id="navbar">
-                <a href="#home" class="nav-link">Home</a>
+            <nav class="navbar" id="navbar" aria-label="Main navigation">
+                <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#skills" class="nav-link">Skills</a>
                 <a href="#training" class="nav-link">Training</a>
@@ -32,144 +55,238 @@
                 <a href="#certificates" class="nav-link">Certificates</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </nav>
+
         </div>
     </header>
 
     <main>
 
         <!-- HERO -->
-        <section class="hero section" id="hero">
+        <section class="hero section" id="home">
+
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
+
             <div class="container hero-content">
 
                 <div class="hero-text">
-                    <p class="intro-text">HELLO, I'M</p>
+
+                    <p class="intro-text">
+                        <span class="intro-line"></span>
+                        HELLO, I'M
+                    </p>
 
                     <h1>Nithya <span>Sri</span></h1>
 
-                    <h2>Dynamics 365 CRM &amp; Power Platform Developer</h2>
+                    <p class="hero-kicker">Aspiring Developer</p>
+
+                    <h2 class="typing-heading">
+                        Interested in
+                        <span id="typingText">Dynamics 365 CRM</span>
+                        <span class="typing-cursor">|</span>
+                    </h2>
 
                     <p class="hero-description">
-                        A passionate Computer Science graduate and aspiring
-                        developer interested in Microsoft Dynamics 365 CRM,
-                        Power Platform, and software development.
-                        I enjoy learning new technologies and building
-                        practical solutions.
+                        A Computer Science graduate interested in Microsoft
+                        Dynamics 365 CRM, Power Platform and web development.
+                        I enjoy learning new technologies and applying my
+                        knowledge through practical projects.
                     </p>
 
                     <div class="hero-buttons">
                         <a href="#projects" class="btn btn-primary">
-                            Explore My Work
+                            Explore My Work <span>↗</span>
                         </a>
+
                         <a href="#contact" class="btn btn-outline">
                             Contact Me
                         </a>
                     </div>
 
                     <div class="social-links">
+
                         <a href="https://github.com/Nithya5502092"
-                           target="_blank" rel="noopener noreferrer">GitHub</a>
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i>
+                            GitHub ↗
+                        </a>
 
                         <a href="https://www.linkedin.com/in/nithya-sri-b46391437/"
-                           target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-linkedin"></i>
+                            LinkedIn ↗
+                        </a>
 
                         <a href="https://www.skills.google/public_profiles/c1685647-87f4-4576-9f82-e585a37e75c4"
-                           target="_blank" rel="noopener noreferrer">Google Cloud</a>
+                           target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="cloud"></i>
+                            Google Cloud ↗
+                        </a>
+
                     </div>
+
                 </div>
 
                 <div class="hero-card">
+
+                    <div class="card-orbit orbit-one"></div>
+                    <div class="card-orbit orbit-two"></div>
+
                     <div class="profile-circle">
                         <span>NS</span>
                     </div>
 
+                    <p class="profile-small-label">PORTFOLIO</p>
+
                     <h3>Nithya Sri</h3>
+
                     <p>Computer Science Graduate</p>
+
                     <p class="profile-role">
-                        Aspiring CRM &amp; Power Platform Developer
+                        CRM &amp; Power Platform Enthusiast
                     </p>
+
+                    <div class="profile-divider"></div>
 
                     <div class="availability">
                         <span class="status-dot"></span>
                         Open to Opportunities
                     </div>
+
                 </div>
 
             </div>
+
+            <a href="#about" class="scroll-hint"
+               aria-label="Scroll to About section">
+                <span></span>
+                Scroll to explore
+            </a>
+
         </section>
+
 
         <!-- ABOUT -->
         <section class="section about-section" id="about">
+
             <div class="container">
 
                 <div class="section-heading reveal">
                     <p class="section-label">GET TO KNOW ME</p>
                     <h2>About <span>Me</span></h2>
+                    <p class="section-subtitle">
+                        A little about my background and what I enjoy learning.
+                    </p>
                 </div>
 
                 <div class="about-content">
+
                     <div class="about-text reveal">
-                        <h3>Passionate About Technology &amp; Learning</h3>
+
+                        <span class="eyebrow">WHO I AM</span>
+
+                        <h3>
+                            Passionate About Technology &amp;
+                            Continuous Learning
+                        </h3>
 
                         <p>
                             I am a B.Sc. Computer Science graduate with an
                             interest in Microsoft Dynamics 365 CRM,
-                            Customer Engagement, and Microsoft Power Platform.
+                            Customer Engagement and Microsoft Power Platform.
                         </p>
 
                         <p>
-                            I have learned CRM configuration, customization,
-                            Microsoft Dataverse, JavaScript, plugins,
-                            workflows, and Power Platform concepts through
-                            training and practical exercises.
+                            Through training and practical exercises, I have
+                            explored CRM configuration, Microsoft Dataverse,
+                            JavaScript, plugins, workflows and Power Platform
+                            concepts.
                         </p>
 
                         <p>
-                            I am also interested in web development and
-                            continuously improving my programming skills
-                            by working on projects.
+                            I am also interested in web development and enjoy
+                            building projects that help me strengthen my
+                            programming, problem-solving and design skills.
                         </p>
+
+                        <a href="#training" class="text-link">
+                            Explore my learning journey <span>→</span>
+                        </a>
+
                     </div>
 
                     <div class="about-details reveal">
+
                         <div class="detail-card">
-                            <span class="detail-number">2025</span>
+                            <span class="detail-icon">
+                                <i data-lucide="graduation-cap"></i>
+                            </span>
+                            <strong>2025</strong>
                             <p>Graduation Year</p>
                         </div>
 
                         <div class="detail-card">
-                            <span class="detail-number">75.26%</span>
+                            <span class="detail-icon">
+                                <i data-lucide="book-open"></i>
+                            </span>
+                            <strong>75.26%</strong>
                             <p>B.Sc. Percentage</p>
                         </div>
 
                         <div class="detail-card">
-                            <span class="detail-number">2026</span>
+                            <span class="detail-icon">
+                                <i data-lucide="laptop"></i>
+                            </span>
+                            <strong>2026</strong>
                             <p>CRM Training</p>
                         </div>
 
                         <div class="detail-card">
-                            <span class="detail-number">6+</span>
+                            <span class="detail-icon">
+                                <i data-lucide="award"></i>
+                            </span>
+                            <strong>6</strong>
                             <p>Certificates</p>
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
+
         </section>
+
 
         <!-- SKILLS -->
         <section class="section skills-section" id="skills">
+
             <div class="container">
 
                 <div class="section-heading reveal">
-                    <p class="section-label">WHAT I KNOW</p>
+                    <p class="section-label">WHAT I HAVE BEEN LEARNING</p>
                     <h2>My <span>Skills</span></h2>
+                    <p class="section-subtitle">
+                        Technologies and tools I have explored through
+                        learning and practice.
+                    </p>
                 </div>
 
                 <div class="skills-grid">
 
-                    <div class="skill-card reveal">
+                    <article class="skill-card reveal">
+
+                        <div class="skill-card-top">
+                            <span class="skill-icon">
+                                <i data-lucide="database"></i>
+                            </span>
+                            <span class="skill-index">01</span>
+                        </div>
+
                         <h3>Dynamics 365 CRM</h3>
+
                         <ul>
-                            <li>Dynamics 365 CE</li>
+                            <li>Dynamics 365 Customer Engagement</li>
                             <li>Microsoft Dataverse</li>
                             <li>Tables &amp; Relationships</li>
                             <li>Forms &amp; Views</li>
@@ -177,35 +294,67 @@
                             <li>Workflows</li>
                             <li>Security Roles</li>
                         </ul>
-                    </div>
 
-                    <div class="skill-card reveal">
-                        <h3>Development</h3>
+                    </article>
+
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-card-top">
+                            <span class="skill-icon">
+                                <i data-lucide="code-2"></i>
+                            </span>
+                            <span class="skill-index">02</span>
+                        </div>
+
+                        <h3>Programming &amp; Web</h3>
+
                         <ul>
                             <li>JavaScript</li>
                             <li>C#</li>
                             <li>Java</li>
                             <li>Python Basics</li>
-                            <li>HTML5</li>
-                            <li>CSS3</li>
+                            <li>HTML5 &amp; CSS3</li>
                             <li>ASP.NET Web Forms</li>
                         </ul>
-                    </div>
 
-                    <div class="skill-card reveal">
+                    </article>
+
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-card-top">
+                            <span class="skill-icon">
+                                <i data-lucide="workflow"></i>
+                            </span>
+                            <span class="skill-index">03</span>
+                        </div>
+
                         <h3>CRM Development</h3>
+
                         <ul>
-                            <li>Plugins</li>
+                            <li>Plugin Concepts</li>
                             <li>Custom Workflows</li>
-                            <li>Web API</li>
+                            <li>Dataverse Web API</li>
                             <li>CRM SDK Concepts</li>
                             <li>Client-side JavaScript</li>
                             <li>Rollup &amp; Calculated Fields</li>
                         </ul>
-                    </div>
 
-                    <div class="skill-card reveal">
+                    </article>
+
+
+                    <article class="skill-card reveal">
+
+                        <div class="skill-card-top">
+                            <span class="skill-icon">
+                                <i data-lucide="wrench"></i>
+                            </span>
+                            <span class="skill-index">04</span>
+                        </div>
+
                         <h3>Tools &amp; Platforms</h3>
+
                         <ul>
                             <li>Power Apps</li>
                             <li>XrmToolBox</li>
@@ -215,27 +364,43 @@
                             <li>Visual Studio Code</li>
                             <li>SQL Basics</li>
                         </ul>
-                    </div>
+
+                    </article>
 
                 </div>
+
             </div>
+
         </section>
+
 
         <!-- TRAINING -->
         <section class="section training-section" id="training">
+
             <div class="container">
 
                 <div class="section-heading reveal">
                     <p class="section-label">MY LEARNING JOURNEY</p>
                     <h2>Training &amp; <span>Experience</span></h2>
+                    <p class="section-subtitle">
+                        Training and practical learning that have helped me grow.
+                    </p>
                 </div>
 
                 <div class="timeline">
-                    <div class="timeline-item reveal">
+
+                    <article class="timeline-item reveal">
+
                         <div class="timeline-dot"></div>
 
                         <div class="timeline-content">
-                            <span class="timeline-date">2026</span>
+
+                            <div class="timeline-topline">
+                                <span class="timeline-date">2026</span>
+                                <span class="timeline-type">
+                                    Professional Training
+                                </span>
+                            </div>
 
                             <h3>
                                 Dynamics 365 CRM &amp; Power Platform Training
@@ -244,65 +409,146 @@
                             <h4>iCloudLine</h4>
 
                             <p>
-                                Learning Microsoft Dynamics 365 CRM and
-                                Power Platform through practical training
-                                and hands-on exercises.
+                                Learning Microsoft Dynamics 365 CRM and Power
+                                Platform through structured training and
+                                hands-on exercises.
                             </p>
 
+                            <div class="timeline-tags">
+                                <span>CRM Configuration</span>
+                                <span>Dataverse</span>
+                                <span>JavaScript</span>
+                                <span>Plugins</span>
+                                <span>Power Platform</span>
+                            </div>
+
                             <ul>
-                                <li>CRM configuration and customization</li>
-                                <li>Dataverse tables and relationships</li>
-                                <li>JavaScript and plugin concepts</li>
-                                <li>Workflows and business rules</li>
-                                <li>Power Platform fundamentals</li>
+                                <li>Explored CRM configuration and customization.</li>
+                                <li>Practised Dataverse tables and relationships.</li>
+                                <li>Learned JavaScript, plugin and workflow concepts.</li>
+                                <li>Worked with business rules and Power Platform fundamentals.</li>
                             </ul>
+
                         </div>
-                    </div>
+
+                    </article>
+
+
+                    <article class="timeline-item reveal">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-content">
+
+                            <div class="timeline-topline">
+                                <span class="timeline-date">
+                                    December 2026
+                                </span>
+
+                                <span class="timeline-type">
+                                    Internship · Ongoing
+                                </span>
+                            </div>
+
+                            <h3>Web Development Intern</h3>
+
+                            <h4>CodeOrbit Tech</h4>
+
+                            <p>
+                                Currently undertaking a Web Development
+                                Internship focused on building practical
+                                projects using HTML, CSS and JavaScript.
+                                Completed the assigned personal portfolio,
+                                responsive landing page and scientific
+                                calculator projects while continuing the
+                                internship.
+                            </p>
+
+                            <div class="timeline-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Responsive Design</span>
+                                <span>GitHub</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
                 </div>
+
             </div>
+
         </section>
+
 
         <!-- PROJECTS -->
         <section class="section projects-section" id="projects">
+
             <div class="container">
 
                 <div class="section-heading reveal">
                     <p class="section-label">WHAT I HAVE BUILT</p>
-                    <h2>My <span>Projects</span></h2>
+                    <h2>Featured <span>Projects</span></h2>
+                    <p class="section-subtitle">
+                        A selection of projects and practical exercises
+                        from my learning journey.
+                    </p>
                 </div>
 
                 <div class="projects-grid">
 
-                    <div class="project-card reveal">
-                        <div class="project-icon">01</div>
+                    <article class="project-card project-featured reveal">
+
+                        <div class="project-topline">
+                            <span class="project-number">01</span>
+                            <span class="project-status progress-status">
+                                In Progress
+                            </span>
+                        </div>
+
+                        <div class="project-symbol">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
 
                         <h3>Smart Attendance Management System</h3>
 
                         <p>
                             An attendance management project being developed
-                            using ASP.NET Web Forms, C#, and Dataverse.
-                            The project focuses on employee and manager
-                            role-based functionality.
+                            using ASP.NET Web Forms, C# and Dataverse. It
+                            focuses on employee and manager role-based
+                            functionality.
                         </p>
 
                         <div class="project-tags">
-                            <span>ASP.NET</span>
+                            <span>ASP.NET Web Forms</span>
                             <span>C#</span>
                             <span>Dataverse</span>
                         </div>
 
-                        <span class="project-status">In Progress</span>
-                    </div>
+                    </article>
 
-                    <div class="project-card reveal">
-                        <div class="project-icon">02</div>
+
+                    <article class="project-card reveal">
+
+                        <div class="project-topline">
+                            <span class="project-number">02</span>
+                            <span class="project-status practice-status">
+                                Practice
+                            </span>
+                        </div>
+
+                        <div class="project-symbol">
+                            <i data-lucide="blocks"></i>
+                        </div>
 
                         <h3>Dynamics 365 CRM Practical Exercises</h3>
 
                         <p>
-                            Hands-on practice covering Dataverse tables,
+                            Hands-on exercises covering Dataverse tables,
                             relationships, calculated and rollup fields,
-                            plugins, custom workflows, Web API operations,
+                            plugins, custom workflows, Web API operations
                             and Ribbon customization.
                         </p>
 
@@ -312,17 +558,27 @@
                             <span>Web API</span>
                         </div>
 
-                        <span class="project-status">Practice Project</span>
-                    </div>
+                    </article>
 
-                    <div class="project-card reveal">
-                        <div class="project-icon">03</div>
+
+                    <article class="project-card reveal">
+
+                        <div class="project-topline">
+                            <span class="project-number">03</span>
+                            <span class="project-status completed-status">
+                                Completed
+                            </span>
+                        </div>
+
+                        <div class="project-symbol">
+                            <i data-lucide="calculator"></i>
+                        </div>
 
                         <h3>Nithya Calc – Scientific Calculator</h3>
 
                         <p>
                             A responsive scientific calculator built with
-                            HTML, CSS, and JavaScript. Includes arithmetic
+                            HTML, CSS and JavaScript, featuring arithmetic
                             operations and interactive calculator controls.
                         </p>
 
@@ -334,18 +590,32 @@
 
                         <a href="https://github.com/Nithya5502092/CodeOrbit_SimpleCalculator"
                            target="_blank" rel="noopener noreferrer"
-                           class="project-link">View on GitHub →</a>
-                    </div>
+                           class="project-link">
+                            View Source Code <span>↗</span>
+                        </a>
 
-                    <div class="project-card reveal">
-                        <div class="project-icon">04</div>
+                    </article>
+
+
+                    <article class="project-card reveal">
+
+                        <div class="project-topline">
+                            <span class="project-number">04</span>
+                            <span class="project-status completed-status">
+                                Completed
+                            </span>
+                        </div>
+
+                        <div class="project-symbol">
+                            <i data-lucide="monitor"></i>
+                        </div>
 
                         <h3>NENI – Responsive Landing Page</h3>
 
                         <p>
                             A modern landing page for a sample technology
                             gadgets store, designed with responsive layouts,
-                            navigation, and product sections.
+                            navigation and product sections.
                         </p>
 
                         <div class="project-tags">
@@ -356,15 +626,33 @@
 
                         <a href="https://github.com/Nithya5502092/CodeOrbit_ResponsiveLandingPage"
                            target="_blank" rel="noopener noreferrer"
-                           class="project-link">View on GitHub →</a>
-                    </div>
+                           class="project-link">
+                            View Source Code <span>↗</span>
+                        </a>
+
+                    </article>
 
                 </div>
+
+
+                <div class="github-cta reveal">
+                    <p>Want to explore more of my code?</p>
+
+                    <a href="https://github.com/Nithya5502092"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-outline">
+                        Visit My GitHub ↗
+                    </a>
+                </div>
+
             </div>
+
         </section>
+
 
         <!-- EDUCATION -->
         <section class="section education-section" id="education">
+
             <div class="container">
 
                 <div class="section-heading reveal">
@@ -372,144 +660,225 @@
                     <h2>My <span>Education</span></h2>
                 </div>
 
-                <div class="education-card reveal">
+                <article class="education-card reveal">
+
+                    <div class="education-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+
                     <div class="education-year">2022 – 2025</div>
 
                     <div class="education-info">
+
                         <h3>Bachelor of Science – Computer Science</h3>
 
                         <h4>
-                            Government Arts College (Autonomous), Thanthonimalai
+                            Government Arts College (Autonomous),
+                            Thanthonimalai
                         </h4>
 
-                        <p>Percentage: <strong>75.26%</strong></p>
+                        <p>
+                            Percentage: <strong>75.26%</strong>
+                        </p>
+
                     </div>
-                </div>
+
+                </article>
+
             </div>
+
         </section>
 
-        
-<!-- CERTIFICATES -->
-<section class="section certificates-section" id="certificates">
-    <div class="container">
 
-        <div class="section-heading reveal">
-            <p class="section-label">MY ACHIEVEMENTS</p>
-            <h2>Certificates &amp; <span>Achievements</span></h2>
-        </div>
+        <!-- CERTIFICATES -->
+        <section class="section certificates-section" id="certificates">
 
-        <div class="certificates-grid">
+            <div class="container">
 
-            <!-- 01 AI BOOTCAMP -->
-            <div class="certificate-card reveal">
-                <span class="certificate-number">01</span>
-                <h3>AI Bootcamp – Certificate of Participation</h3>
-                <p>Intellipaat</p>
-                <span class="certificate-date">19 August 2026</span>
+                <div class="section-heading reveal">
+                    <p class="section-label">MY ACHIEVEMENTS</p>
+                    <h2>Certificates &amp; <span>Achievements</span></h2>
+                    <p class="section-subtitle">
+                        Courses and workshops that supported my learning journey.
+                    </p>
+                </div>
 
-                <a href="certificates/AI_Bootcamp_Certificate.pdf"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-outline">
-                    View Certificate ↗
-                </a>
+                <div class="certificates-grid">
+
+                    <article class="certificate-card reveal">
+
+                        <span class="certificate-number">01</span>
+
+                        <div class="certificate-icon">
+                            <i data-lucide="brain"></i>
+                        </div>
+
+                        <h3>AI Bootcamp – Certificate of Participation</h3>
+
+                        <p>Intellipaat</p>
+
+                        <span class="certificate-date">
+                            19 August 2026
+                        </span>
+
+                        <a href="certificates/AI_Bootcamp_Certificate.pdf"
+                           target="_blank" rel="noopener noreferrer"
+                           class="certificate-link">
+                            View Certificate ↗
+                        </a>
+
+                    </article>
+
+
+                    <article class="certificate-card reveal">
+
+                        <span class="certificate-number">02</span>
+
+                        <div class="certificate-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+
+                        <h3>30 Days MasterClass in Cyber Security</h3>
+
+                        <p>NoviTech R&amp;D Private Limited</p>
+
+                        <span class="certificate-date">
+                            17 October – 29 November 2024
+                        </span>
+
+                        <a href="certificates/Cyber_Security_Certificate.pdf"
+                           target="_blank" rel="noopener noreferrer"
+                           class="certificate-link">
+                            View Certificate ↗
+                        </a>
+
+                    </article>
+
+
+                    <article class="certificate-card reveal">
+
+                        <span class="certificate-number">03</span>
+
+                        <div class="certificate-icon">
+                            <i data-lucide="cloud"></i>
+                        </div>
+
+                        <h3>
+                            Oracle Cloud Infrastructure 2023 Certified
+                            Foundations Associate
+                        </h3>
+
+                        <p>Oracle</p>
+
+                        <span class="certificate-date">
+                            13 March 2024
+                        </span>
+
+                        <a href="certificates/Oracle_Certificate.pdf"
+                           target="_blank" rel="noopener noreferrer"
+                           class="certificate-link">
+                            View Certificate ↗
+                        </a>
+
+                    </article>
+
+
+                    <article class="certificate-card reveal">
+
+                        <span class="certificate-number">04</span>
+
+                        <div class="certificate-icon">
+                            <i data-lucide="coffee"></i>
+                        </div>
+
+                        <h3>Java Workshop Completion</h3>
+
+                        <p>Cybernaut</p>
+
+                        <span class="certificate-date">
+                            10 May 2023
+                        </span>
+
+                        <span class="certificate-extra">
+                            Completed with project – 93%
+                        </span>
+
+                        <a href="certificates/Java_Certificate.pdf"
+                           target="_blank" rel="noopener noreferrer"
+                           class="certificate-link">
+                            View Certificate ↗
+                        </a>
+
+                    </article>
+
+
+                    <article class="certificate-card reveal">
+
+                        <span class="certificate-number">05</span>
+
+                        <div class="certificate-icon">
+                            <i data-lucide="code"></i>
+                        </div>
+
+                        <h3>Python Workshop Completion</h3>
+
+                        <p>Cybernaut</p>
+
+                        <span class="certificate-date">
+                            02 March 2023
+                        </span>
+
+                        <span class="certificate-extra">
+                            Completed with project – 38%
+                        </span>
+
+                        <a href="certificates/Python_Certificate.pdf"
+                           target="_blank" rel="noopener noreferrer"
+                           class="certificate-link">
+                            View Certificate ↗
+                        </a>
+
+                    </article>
+
+
+                    <article class="certificate-card reveal">
+
+                        <span class="certificate-number">06</span>
+
+                        <div class="certificate-icon certificate-cpp">
+                            C++
+                        </div>
+
+                        <h3>C++ Workshop Completion</h3>
+
+                        <p>Cybernaut</p>
+
+                        <span class="certificate-date">
+                            05 February 2023
+                        </span>
+
+                        <span class="certificate-extra">
+                            Completed with project – 57%
+                        </span>
+
+                        <a href="certificates/CPP_Certificate.pdf"
+                           target="_blank" rel="noopener noreferrer"
+                           class="certificate-link">
+                            View Certificate ↗
+                        </a>
+
+                    </article>
+
+                </div>
+
             </div>
 
-            <!-- 02 CYBER SECURITY -->
-            <div class="certificate-card reveal">
-                <span class="certificate-number">02</span>
-                <h3>30 Days MasterClass in Cyber Security</h3>
-                <p>NoviTech R&amp;D Private Limited</p>
-                <span class="certificate-date">
-                    17 October – 29 November 2024
-                </span>
+        </section>
 
-                <a href="certificates/Cyber_Security_Certificate.pdf"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-outline">
-                    View Certificate ↗
-                </a>
-            </div>
-
-            <!-- 03 ORACLE -->
-            <div class="certificate-card reveal">
-                <span class="certificate-number">03</span>
-                <h3>
-                    Oracle Cloud Infrastructure 2023 Certified
-                    Foundations Associate
-                </h3>
-                <p>Oracle</p>
-                <span class="certificate-date">13 March 2024</span>
-
-                <a href="certificates/Oracle_Certificate.pdf"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-outline">
-                    View Certificate ↗
-                </a>
-            </div>
-
-            <!-- 04 JAVA -->
-            <div class="certificate-card reveal">
-                <span class="certificate-number">04</span>
-                <h3>Java Workshop Completion</h3>
-                <p>Cybernaut</p>
-                <span class="certificate-date">10 May 2023</span>
-                <span class="certificate-extra">
-                    Completed with project – 93%
-                </span>
-
-                <a href="certificates/Java_Certificate.pdf"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-outline">
-                    View Certificate ↗
-                </a>
-            </div>
-
-            <!-- 05 PYTHON -->
-            <div class="certificate-card reveal">
-                <span class="certificate-number">05</span>
-                <h3>Python Workshop Completion</h3>
-                <p>Cybernaut</p>
-                <span class="certificate-date">02 March 2023</span>
-                <span class="certificate-extra">
-                    Completed with project – 38%
-                </span>
-
-                <a href="certificates/Python_Certificate.pdf"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-outline">
-                    View Certificate ↗
-                </a>
-            </div>
-
-            <!-- 06 C++ -->
-            <div class="certificate-card reveal">
-                <span class="certificate-number">06</span>
-                <h3>C++ Workshop Completion</h3>
-                <p>Cybernaut</p>
-                <span class="certificate-date">05 February 2023</span>
-                <span class="certificate-extra">
-                    Completed with project – 57%
-                </span>
-
-                <a href="certificates/CPP_Certificate.pdf"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-outline">
-                    View Certificate ↗
-                </a>
-            </div>
-
-        </div>
-    </div>
-</section>
 
         <!-- GOOGLE CLOUD -->
         <section class="section cloud-section" id="cloud">
+
             <div class="container">
 
                 <div class="section-heading reveal">
@@ -518,120 +887,211 @@
                 </div>
 
                 <div class="cloud-card reveal">
-                    <div class="cloud-icon">GC</div>
+
+                    <div class="cloud-icon">
+                        <i data-lucide="cloud"></i>
+                    </div>
 
                     <div class="cloud-content">
-                        <h3>Google Cloud Skills Boost Profile</h3>
+
+                        <span class="eyebrow">LEARNING PROFILE</span>
+
+                        <h3>Google Cloud Skills Boost</h3>
 
                         <p>
-                            Explore my Google Cloud Skills Boost learning
-                            profile and achievements in cloud computing,
-                            networking, artificial intelligence,
-                            generative AI, and machine learning.
+                            Explore my Google Cloud Skills Boost profile and
+                            learning achievements in cloud computing,
+                            networking, artificial intelligence, generative
+                            AI and machine learning.
                         </p>
 
                         <a href="https://www.skills.google/public_profiles/c1685647-87f4-4576-9f82-e585a37e75c4"
                            target="_blank" rel="noopener noreferrer"
                            class="btn btn-primary">
-                            View My Google Cloud Profile →
+                            View My Google Cloud Profile ↗
                         </a>
+
                     </div>
+
                 </div>
+
             </div>
+
         </section>
+
 
         <!-- CONTACT -->
         <section class="section contact-section" id="contact">
+
             <div class="container">
 
                 <div class="section-heading reveal">
                     <p class="section-label">LET'S CONNECT</p>
                     <h2>Contact <span>Me</span></h2>
+                    <p class="section-subtitle">
+                        Have an opportunity or want to connect?
+                        Feel free to reach out.
+                    </p>
                 </div>
 
                 <div class="contact-content">
 
                     <div class="contact-info reveal">
-                        <h3>Let's Work Together</h3>
+
+                        <span class="eyebrow">GET IN TOUCH</span>
+
+                        <h3>Let's Start a Conversation</h3>
 
                         <p>
                             I am interested in entry-level opportunities
-                            related to Dynamics 365 CRM, Power Platform,
+                            related to Dynamics 365 CRM, Power Platform
                             and software development.
-                            Feel free to connect with me.
                         </p>
 
-                        <div class="contact-detail">
-                            <span>Email</span>
-                            <a href="mailto:nithyasanjana2@gmail.com">
-                                nithyasanjana2@gmail.com
-                            </a>
-                        </div>
 
                         <div class="contact-detail">
-                            <span>Phone</span>
-                            <a href="tel:+919629047367">+91 96290 47367</a>
+
+                            <span class="contact-detail-icon">
+                                <i data-lucide="mail"></i>
+                            </span>
+
+                            <div>
+                                <small>Email</small>
+                                <a href="mailto:nithyasanjana2@gmail.com">
+                                    nithyasanjana2@gmail.com
+                                </a>
+                            </div>
+
                         </div>
 
-                        <div class="contact-detail">
-                            <span>LinkedIn</span>
-                            <a href="https://www.linkedin.com/in/nithya-sri-b46391437/"
-                               target="_blank" rel="noopener noreferrer">
-                                View LinkedIn Profile
-                            </a>
-                        </div>
 
                         <div class="contact-detail">
-                            <span>GitHub</span>
-                            <a href="https://github.com/Nithya5502092"
-                               target="_blank" rel="noopener noreferrer">
-                                View GitHub Profile
-                            </a>
+
+                            <span class="contact-detail-icon">
+                                <i data-lucide="phone"></i>
+                            </span>
+
+                            <div>
+                                <small>Phone</small>
+                                <a href="tel:+919629047367">
+                                    +91 96290 47367
+                                </a>
+                            </div>
+
                         </div>
+
+
+                        <div class="contact-detail">
+
+                            <span class="contact-detail-icon">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </span>
+
+                            <div>
+                                <small>LinkedIn</small>
+                                <a href="https://www.linkedin.com/in/nithya-sri-b46391437/"
+                                   target="_blank" rel="noopener noreferrer">
+                                    View LinkedIn Profile ↗
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-detail">
+
+                            <span class="contact-detail-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </span>
+
+                            <div>
+                                <small>GitHub</small>
+                                <a href="https://github.com/Nithya5502092"
+                                   target="_blank" rel="noopener noreferrer">
+                                    View GitHub Profile ↗
+                                </a>
+                            </div>
+
+                        </div>
+
                     </div>
 
+
                     <form class="contact-form reveal" id="contactForm">
+
+                        <div class="form-heading">
+                            <h3>Send a Message</h3>
+                            <p>
+                                Your message will open in your email application.
+                            </p>
+                        </div>
 
                         <div class="form-group">
                             <label for="name">Your Name</label>
                             <input type="text" id="name" name="name"
-                                placeholder="Enter your name" required>
+                                   placeholder="Enter your name" required>
                         </div>
 
                         <div class="form-group">
                             <label for="email">Your Email</label>
                             <input type="email" id="email" name="email"
-                                placeholder="Enter your email" required>
+                                   placeholder="Enter your email" required>
                         </div>
 
                         <div class="form-group">
                             <label for="message">Your Message</label>
                             <textarea id="message" name="message" rows="5"
-                                placeholder="Write your message..."
-                                required></textarea>
+                                      placeholder="Write your message..."
+                                      required></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary">
-                            Send Message
+                            Open Email <span>↗</span>
                         </button>
 
                         <p id="formMessage" class="form-message"
                            aria-live="polite"></p>
+
                     </form>
 
                 </div>
+
             </div>
+
         </section>
 
     </main>
 
+
     <!-- FOOTER -->
     <footer class="footer">
+
         <div class="container footer-content">
-            <p>© 2026 Nithya Sri. All Rights Reserved.</p>
-            <a href="#home" class="back-to-top">Back to Top ↑</a>
+
+            <div>
+                <a href="#home" class="footer-logo">
+                    NITHYA <span>SRI</span>
+                </a>
+
+                <p>
+                    Learning, building and growing through technology.
+                </p>
+            </div>
+
+            <p class="copyright">
+                © 2026 Nithya Sri. All Rights Reserved.
+            </p>
+
         </div>
+
     </footer>
+
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop"
+            aria-label="Back to top">
+        <i data-lucide="arrow-up"></i>
+    </button>
 
 </body>
 </html>
