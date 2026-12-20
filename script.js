@@ -1,203 +1,246 @@
 
 // ==========================================
-// NITHYA SRI - PORTFOLIO JAVASCRIPT
+// NITHYA SRI - PROFESSIONAL PORTFOLIO
 // ==========================================
 
 
-// ==========================================
-// 1. MOBILE NAVIGATION
-// ==========================================
+// 1. ELEMENTS
 
 const menuToggle = document.getElementById("menuToggle");
 const navbar = document.getElementById("navbar");
 const navLinks = document.querySelectorAll(".nav-link");
 
+const typingText = document.getElementById("typingText");
+const scrollProgress = document.getElementById("scrollProgress");
+const backToTop = document.getElementById("backToTop");
+
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+// 2. LUCIDE ICON INITIALIZATION
+
+function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+    }
+}
+
+
+// 3. MOBILE NAVIGATION
+
+function closeMobileMenu() {
+    if (!navbar || !menuToggle) return;
+
+    navbar.classList.remove("active");
+
+    menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+
+    refreshIcons();
+}
+
 if (menuToggle && navbar) {
 
-    menuToggle.addEventListener("click", () => {
+    menuToggle.addEventListener("click", event => {
 
-        navbar.classList.toggle("active");
+        event.stopPropagation();
 
-        const isOpen = navbar.classList.contains("active");
+        const isOpen = navbar.classList.toggle("active");
 
-        menuToggle.setAttribute("aria-expanded", isOpen);
-        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.innerHTML = isOpen
+            ? '<i data-lucide="x"></i>'
+            : '<i data-lucide="menu"></i>';
 
-    });
-
-}
-
-
-// Close mobile menu when clicking a navigation link
-
-navLinks.forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navbar.classList.remove("active");
-
-        if (menuToggle) {
-            menuToggle.textContent = "☰";
-            menuToggle.setAttribute("aria-expanded", "false");
-        }
-
-    });
-
-});
-
-
-// Close menu when clicking outside
-
-document.addEventListener("click", (event) => {
-
-    if (
-        navbar &&
-        menuToggle &&
-        !navbar.contains(event.target) &&
-        !menuToggle.contains(event.target)
-    ) {
-
-        navbar.classList.remove("active");
-
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    }
-
-});
-
-
-// Close menu using Escape key
-
-document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape" && navbar && menuToggle) {
-
-        navbar.classList.remove("active");
-
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    }
-
-});
-
-
-// ==========================================
-// 2. FAST SMOOTH SCROLLING
-// ==========================================
-
-let scrollAnimationFrame = null;
-
-function smoothScrollTo(targetPosition, duration = 350) {
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
-        window.scrollTo(0, targetPosition);
-        return;
-
-    }
-
-    if (scrollAnimationFrame !== null) {
-        cancelAnimationFrame(scrollAnimationFrame);
-    }
-
-    const startPosition = window.scrollY;
-    const distance = targetPosition - startPosition;
-    const startTime = performance.now();
-
-    function animateScroll(currentTime) {
-
-        const elapsed = currentTime - startTime;
-
-        const progress = Math.min(elapsed / duration, 1);
-
-        // Ease-out animation
-
-        const easing = 1 - Math.pow(1 - progress, 3);
-
-        window.scrollTo(
-            0,
-            startPosition + distance * easing
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
         );
 
-        if (progress < 1) {
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
 
-            scrollAnimationFrame =
-                requestAnimationFrame(animateScroll);
+        refreshIcons();
+    });
 
-        } else {
 
-            scrollAnimationFrame = null;
+    navLinks.forEach(link => {
+        link.addEventListener("click", closeMobileMenu);
+    });
 
+
+    document.addEventListener("click", event => {
+
+        if (
+            !navbar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeMobileMenu();
         }
 
-    }
+    });
 
-    scrollAnimationFrame =
-        requestAnimationFrame(animateScroll);
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            closeMobileMenu();
+        }
+
+    });
+
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 768) {
+            closeMobileMenu();
+        }
+
+    });
 
 }
 
 
-// Handle all internal navigation links
+// 4. SMOOTH SECTION NAVIGATION
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-    link.addEventListener("click", (event) => {
+    link.addEventListener("click", event => {
 
-        const targetId = link.getAttribute("href");
+        const hash = link.getAttribute("href");
 
-        const targetElement = document.querySelector(targetId);
+        if (!hash || hash === "#") return;
 
-        if (!targetElement) return;
+        const target = document.getElementById(
+            hash.substring(1)
+        );
+
+        if (!target) return;
 
         event.preventDefault();
 
-        if (navbar) {
-            navbar.classList.remove("active");
-        }
+        const header = document.querySelector(".header");
 
-        if (menuToggle) {
-            menuToggle.textContent = "☰";
-            menuToggle.setAttribute("aria-expanded", "false");
-        }
+        const headerHeight = header
+            ? header.offsetHeight
+            : 0;
 
-        let targetPosition = 0;
+        const targetPosition =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            headerHeight;
 
-        if (targetId !== "#home") {
+        window.scrollTo({
+            top: Math.max(0, targetPosition),
+            behavior: reduceMotion ? "auto" : "smooth"
+        });
 
-            const header = document.querySelector(".header");
+        history.replaceState(null, "", hash);
 
-            const headerHeight = header
-                ? header.offsetHeight
-                : 0;
-
-            targetPosition =
-                targetElement.getBoundingClientRect().top +
-                window.scrollY -
-                headerHeight;
-
-        }
-
-        smoothScrollTo(targetPosition, 350);
-
-        if (history.replaceState) {
-            history.replaceState(null, "", targetId);
-        }
+        closeMobileMenu();
 
     });
 
 });
 
 
-// ==========================================
-// 3. SCROLL REVEAL ANIMATIONS
-// ==========================================
+// 5. TYPING ANIMATION
+
+const typingWords = [
+    "Dynamics 365 CRM",
+    "Power Platform",
+    "Web Development",
+    "Software Development"
+];
+
+let wordIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+function typeAnimation() {
+
+    if (!typingText) return;
+
+    const currentWord = typingWords[wordIndex];
+
+    if (!deleting) {
+
+        characterIndex++;
+
+        typingText.textContent =
+            currentWord.substring(0, characterIndex);
+
+        if (characterIndex === currentWord.length) {
+
+            deleting = true;
+
+            setTimeout(typeAnimation, 1400);
+
+            return;
+        }
+
+    } else {
+
+        characterIndex--;
+
+        typingText.textContent =
+            currentWord.substring(0, characterIndex);
+
+        if (characterIndex === 0) {
+
+            deleting = false;
+
+            wordIndex =
+                (wordIndex + 1) % typingWords.length;
+
+        }
+
+    }
+
+    setTimeout(
+        typeAnimation,
+        deleting ? 45 : 90
+    );
+
+}
+
+if (typingText) {
+
+    if (reduceMotion) {
+
+        typingText.textContent = typingWords[0];
+
+    } else {
+
+        typeAnimation();
+
+    }
+
+}
+
+
+// 6. SCROLL REVEAL ANIMATIONS
 
 const revealElements = document.querySelectorAll(".reveal");
 
-if ("IntersectionObserver" in window) {
+if (
+    reduceMotion ||
+    !("IntersectionObserver" in window)
+) {
+
+    revealElements.forEach(element => {
+        element.classList.add("show");
+    });
+
+} else {
 
     const revealObserver = new IntersectionObserver(
 
@@ -225,27 +268,13 @@ if ("IntersectionObserver" in window) {
     );
 
     revealElements.forEach(element => {
-
         revealObserver.observe(element);
-
-    });
-
-} else {
-
-    // Fallback for older browsers
-
-    revealElements.forEach(element => {
-
-        element.classList.add("show");
-
     });
 
 }
 
 
-// ==========================================
-// 4. STAGGER CARD ANIMATIONS
-// ==========================================
+// 7. STAGGER CARD ANIMATIONS
 
 const animatedGroups = [
     ".skills-grid",
@@ -254,27 +283,23 @@ const animatedGroups = [
     ".about-details"
 ];
 
-animatedGroups.forEach(groupSelector => {
+animatedGroups.forEach(selector => {
 
-    const group = document.querySelector(groupSelector);
+    const group = document.querySelector(selector);
 
     if (!group) return;
 
-    const cards = group.children;
-
-    Array.from(cards).forEach((card, index) => {
+    Array.from(group.children).forEach((card, index) => {
 
         card.style.transitionDelay =
-            `${(index % 4) * 100}ms`;
+            `${(index % 3) * 100}ms`;
 
     });
 
 });
 
 
-// ==========================================
-// 5. ACTIVE NAVBAR ON SCROLL
-// ==========================================
+// 8. ACTIVE NAVIGATION ON SCROLL
 
 const sections = document.querySelectorAll(
     "main section[id]"
@@ -282,71 +307,121 @@ const sections = document.querySelectorAll(
 
 function updateActiveNavigation() {
 
-    let currentSection = "";
+    let currentSection = "home";
 
-    const scrollPosition = window.scrollY + 150;
+    const scrollPosition = window.scrollY + 160;
 
     sections.forEach(section => {
 
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
+        const top = section.offsetTop;
+        const bottom = top + section.offsetHeight;
 
         if (
-            scrollPosition >= sectionTop &&
-            scrollPosition < sectionTop + sectionHeight
+            scrollPosition >= top &&
+            scrollPosition < bottom
         ) {
 
-            currentSection = section.getAttribute("id");
+            currentSection = section.id;
 
         }
 
     });
 
-    // Home is active when at the top
-
-    if (window.scrollY < 100) {
-        currentSection = "home";
-    }
-
     navLinks.forEach(link => {
 
-        link.classList.remove("active");
-
-        const linkTarget = link.getAttribute("href");
-
-        if (
-            linkTarget === `#${currentSection}` ||
-            (currentSection === "hero" && linkTarget === "#home")
-        ) {
-
-            link.classList.add("active");
-
-        }
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${currentSection}`
+        );
 
     });
 
 }
 
-window.addEventListener(
-    "scroll",
-    updateActiveNavigation,
-    { passive: true }
-);
 
-updateActiveNavigation();
+// 9. SCROLL PROGRESS BAR
+
+function updateScrollProgress() {
+
+    if (!scrollProgress) return;
+
+    const scrollableHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    if (scrollableHeight <= 0) {
+
+        scrollProgress.style.width = "0%";
+
+        return;
+    }
+
+    const percentage =
+        (window.scrollY / scrollableHeight) * 100;
+
+    scrollProgress.style.width =
+        `${percentage}%`;
+
+}
 
 
-// ==========================================
-// 6. CONTACT FORM VALIDATION
-// ==========================================
+// 10. BACK TO TOP BUTTON
 
-const contactForm = document.getElementById("contactForm");
+function updateBackToTop() {
 
-const formMessage = document.getElementById("formMessage");
+    if (!backToTop) return;
+
+    backToTop.classList.toggle(
+        "visible",
+        window.scrollY > 450
+    );
+
+}
+
+if (backToTop) {
+
+    backToTop.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth"
+        });
+
+        history.replaceState(null, "", "#home");
+
+    });
+
+}
+
+
+// 11. OPTIMIZED SCROLL LISTENER
+
+let scrollTicking = false;
+
+window.addEventListener("scroll", () => {
+
+    if (scrollTicking) return;
+
+    scrollTicking = true;
+
+    requestAnimationFrame(() => {
+
+        updateActiveNavigation();
+        updateScrollProgress();
+        updateBackToTop();
+
+        scrollTicking = false;
+
+    });
+
+}, { passive: true });
+
+
+// 12. CONTACT FORM - EMAIL COMPOSE
 
 if (contactForm) {
 
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", event => {
 
         event.preventDefault();
 
@@ -356,20 +431,17 @@ if (contactForm) {
 
         const message = document.getElementById("message").value.trim();
 
-        // Check empty fields
 
         if (!name || !email || !message) {
 
             formMessage.textContent =
-                "Please fill in all the fields.";
+                "Please complete all fields.";
 
             formMessage.style.color = "#f87171";
 
             return;
-
         }
 
-        // Validate email format
 
         const emailPattern =
             /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -382,34 +454,93 @@ if (contactForm) {
             formMessage.style.color = "#f87171";
 
             return;
-
         }
 
-        // Display success message
+
+        const recipient = "nithyasanjana2@gmail.com";
+
+        const subject = encodeURIComponent(
+            `Portfolio Contact Message from ${name}`
+        );
+
+        const body = encodeURIComponent(
+            `Name: ${name}\n` +
+            `Email: ${email}\n\n` +
+            `Message:\n${message}`
+        );
+
 
         formMessage.textContent =
-            `Thank you, ${name}! Your message has been received in this demo.`;
+            "Opening your email application...";
 
         formMessage.style.color = "#86efac";
 
-        contactForm.reset();
+
+        window.location.href =
+            `mailto:${recipient}?subject=${subject}&body=${body}`;
 
     });
 
 }
 
 
-// ==========================================
-// 7. INITIAL PAGE SETUP
-// ==========================================
+// 13. INITIAL PAGE SETUP
 
-window.addEventListener("load", () => {
+function initializePortfolio() {
 
     updateActiveNavigation();
 
-});
+    updateScrollProgress();
+
+    updateBackToTop();
+
+    refreshIcons();
+
+
+    // Handle direct section links
+
+    if (window.location.hash) {
+
+        const targetId =
+            window.location.hash.substring(1);
+
+        const target =
+            document.getElementById(targetId);
+
+        if (target) {
+
+            const header =
+                document.querySelector(".header");
+
+            const headerHeight = header
+                ? header.offsetHeight
+                : 0;
+
+            const targetPosition =
+                target.getBoundingClientRect().top +
+                window.scrollY -
+                headerHeight;
+
+            window.scrollTo({
+                top: Math.max(0, targetPosition),
+                behavior: "auto"
+            });
+
+        }
+
+    }
+
+}
+
+
+// 14. PAGE LOAD
+
+window.addEventListener(
+    "load",
+    initializePortfolio
+);
 
 
 // ==========================================
-// END OF NITHYA SRI PORTFOLIO JAVASCRIPT
+// END OF NITHYA SRI PORTFOLIO
 // ==========================================
